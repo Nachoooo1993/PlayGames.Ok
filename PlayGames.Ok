@@ -1,0 +1,124 @@
+// Lista de juegos
+const juegos = [
+    { nombre: "FIFA 25", precio: 2500, imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/2566580/header.jpg", plataforma: "PS5" },
+    { nombre: "God of War Ragnarok", precio: 5500, imagen: "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_Ragnarok_cover.jpg", plataforma: "PS5" },
+    { nombre: "Spider-Man 2", precio: 5000, imagen: "https://upload.wikimedia.org/wikipedia/en/9/99/Spider-Man_2_cover.jpg", plataforma: "PS5" },
+    { nombre: "The Last of Us Part II", precio: 4500, imagen: "https://upload.wikimedia.org/wikipedia/en/9/9f/The_Last_of_Us_Part_II_cover.jpg", plataforma: "PS4" },
+    { nombre: "Horizon Zero Dawn", precio: 3000, imagen: "https://upload.wikimedia.org/wikipedia/en/8/86/Horizon_Zero_Dawn.jpg", plataforma: "PS4" },
+    { nombre: "Final Fantasy VII Remake", precio: 4000, imagen: "https://upload.wikimedia.org/wikipedia/en/9/9e/Final_Fantasy_VII_Remake_cover.jpg", plataforma: "PS4" },
+    { nombre: "Gran Turismo 7", precio: 6000, imagen: "https://upload.wikimedia.org/wikipedia/en/6/6d/Gran_Turismo_7_cover.jpg", plataforma: "PS5" },
+    { nombre: "Demon's Souls", precio: 5500, imagen: "https://upload.wikimedia.org/wikipedia/en/5/5a/Demon%27s_Souls_PS5_cover.jpg", plataforma: "PS5" },
+    { nombre: "Ratchet & Clank: Rift Apart", precio: 5000, imagen: "https://upload.wikimedia.org/wikipedia/en/6/6e/Ratchet_%26_Clank_Rift_Apart_cover.jpg", plataforma: "PS5" },
+    { nombre: "Returnal", precio: 4500, imagen: "https://upload.wikimedia.org/wikipedia/en/a/a4/Returnal_PS5_cover.jpg", plataforma: "PS5" },
+    { nombre: "Astro's Playroom", precio: 3000, imagen: "https://upload.wikimedia.org/wikipedia/en/6/6b/Astro%27s_Playroom_cover.jpg", plataforma: "PS5" },
+    { nombre: "Gran Turismo Sport", precio: 4000, imagen: "https://upload.wikimedia.org/wikipedia/en/7/7b/Gran_Turismo_Sport_cover.jpg", plataforma: "PS4" },
+    { nombre: "Bloodborne", precio: 3500, imagen: "https://upload.wikimedia.org/wikipedia/en/6/6f/Bloodborne_cover_art.jpg", plataforma: "PS4" },
+    { nombre: "Uncharted 4: A Thief's End", precio: 4500, imagen: "https://upload.wikimedia.org/wikipedia/en/5/5f/Uncharted_4_cover_art.jpg", plataforma: "PS4" },
+    { nombre: "Persona 5 Royal", precio: 5000, imagen: "https://upload.wikimedia.org/wikipedia/en/6/6f/Persona_5_Royal_cover.jpg", plataforma: "PS4" },
+    { nombre: "The Witcher 3: Wild Hunt", precio: 5500, imagen: "https://upload.wikimedia.org/wikipedia/en/0/0e/The_Witcher_3_Wild_Hunt_cover.jpg", plataforma: "PS4" },
+    { nombre: "Cyberpunk 2077", precio: 6000, imagen: "https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg", plataforma: "PS4" },
+    { nombre: "Sekiro: Shadows Die Twice", precio: 4500, imagen: "https://upload.wikimedia.org/wikipedia/en/2/2e/Sekiro_box_art.jpg", plataforma: "PS4" },
+    { nombre: "Ghost of Tsushima", precio: 5000, imagen: "https://upload.wikimedia.org/wikipedia/en/5/55/Ghost_of_Tsushima_cover_art.jpg", plataforma: "PS4" },
+    { nombre: "Doom Eternal", precio: 5500, imagen: "https://upload.wikimedia.org/wikipedia/en/4/4b/Doom_Eternal_cover_art.jpg", plataforma: "PS4" },
+    { nombre: "Resident Evil Village", precio: 6000, imagen: "https://upload.wikimedia.org/wikipedia/en/4/4e/Resident_Evil_Village_box_art.jpg", plataforma: "PS5" },
+    { nombre: "Call of Duty: Black Ops Cold War", precio: 5000, imagen: "https://upload.wikimedia.org/wikipedia/en/7/7b/Call_of_Duty_Black_Ops_Cold_War_cover.jpg", plataforma: "PS5" }
+];
+
+// Carrito
+let carrito = [];
+
+// Elementos del DOM
+const juegosContainer = document.getElementById('juegos');
+const listaCarrito = document.getElementById('lista-carrito');
+const totalCarrito = document.getElementById('total');
+const modal = document.getElementById('carrito-modal');
+const cerrarModal = document.querySelector('.cerrar');
+const btnVerCarrito = document.getElementById('ver-carrito');
+const btnWhatsApp = document.getElementById('whatsapp-btn');
+const buscador = document.getElementById('buscador');
+
+// Función para mostrar juegos
+function mostrarJuegos(lista) {
+    juegosContainer.innerHTML = '';
+    lista.forEach(juego => {
+        const div = document.createElement('div');
+        div.classList.add('juego');
+        div.innerHTML = `
+            <img src="${juego.imagen}" alt="${juego.nombre}">
+            <h3>${juego.nombre}</h3>
+            <p>Precio: $${juego.precio}</p>
+            <p>Plataforma: ${juego.plataforma}</p>
+            <button onclick="agregarCarrito('${juego.nombre}')">Agregar al carrito</button>
+        `;
+        juegosContainer.appendChild(div);
+    });
+}
+
+// Función para filtrar por plataforma
+function filtrar(plataforma) {
+    if (plataforma === 'Todos') {
+        mostrarJuegos(juegos);
+    } else {
+        const filtrados = juegos.filter(juego => juego.plataforma === plataforma);
+        mostrarJuegos(filtrados);
+    }
+}
+
+// Función para buscar juegos
+buscador.addEventListener('input', () => {
+    const texto = buscador.value.toLowerCase();
+    const filtrados = juegos.filter(juego => juego.nombre.toLowerCase().includes(texto));
+    mostrarJuegos(filtrados);
+});
+
+// Función para agregar al carrito
+function agregarCarrito(nombre) {
+    const juego = juegos.find(j => j.nombre === nombre);
+    carrito.push(juego);
+    actualizarCarrito();
+}
+
+// Función para actualizar carrito
+function actualizarCarrito() {
+    listaCarrito.innerHTML = '';
+    let total = 0;
+    carrito.forEach(juego => {
+        const li = document.createElement('li');
+        li.textContent = `${juego.nombre} - $${juego.precio}`;
+        listaCarrito.appendChild(li);
+        total += juego.precio;
+    });
+    totalCarrito.textContent = total;
+}
+
+// Función para abrir y cerrar modal
+btnVerCarrito.addEventListener('click', () => {
+    modal.style.display = 'block';
+});
+
+cerrarModal.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+    if (e.target == modal) {
+        modal.style.display = 'none';
+    }
+});
+
+// Función para enviar por WhatsApp
+btnWhatsApp.addEventListener('click', () => {
+    if (carrito.length === 0) {
+        alert("El carrito está vacío");
+        return;
+    }
+    let mensaje = "Hola, quiero comprar los siguientes juegos:%0A";
+    carrito.forEach(juego => {
+        mensaje += `- ${juego.nombre} ($${juego.precio})%0A`;
+    });
+    mensaje += `Total: $${carrito.reduce((acc, j) => acc + j.precio, 0)}`;
+    window.open(`https://wa.me/tu_numero?text=${mensaje}`, '_blank');
+});
+
+// Mostrar todos los juegos al inicio
+mostrarJuegos(juegos);
